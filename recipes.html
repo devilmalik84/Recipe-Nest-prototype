@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recipe Nest – Recipes</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🥘</span>
+        <span class="logo-text">Recipe<strong>Nest</strong></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html" class="active">Recipes</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> / <span>Recipes</span>
+      </nav>
+      <h1>All Recipes</h1>
+      <p>Explore our full collection — filter by cuisine, difficulty or preparation time.</p>
+    </div>
+  </section>
+
+  <!-- FILTERS + GRID -->
+  <section class="section">
+    <div class="container recipes-layout">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="filters-sidebar" id="filterSidebar">
+        <div class="filter-group">
+          <h3>Search</h3>
+          <form class="filter-search" role="search" aria-label="Filter recipes">
+            <input type="search" id="filterInput" placeholder="Type to filter…" aria-label="Search recipes"/>
+            <button type="submit" class="btn btn-sm">Go</button>
+          </form>
+        </div>
+
+        <div class="filter-group">
+          <h3>Cuisine</h3>
+          <label class="filter-check"><input type="checkbox" class="cuisine-filter" value="Italian" /> Italian</label>
+          <label class="filter-check"><input type="checkbox" class="cuisine-filter" value="Indian" /> Indian</label>
+          <label class="filter-check"><input type="checkbox" class="cuisine-filter" value="Asian" /> Asian</label>
+          <label class="filter-check"><input type="checkbox" class="cuisine-filter" value="Mediterranean" /> Mediterranean</label>
+          <label class="filter-check"><input type="checkbox" class="cuisine-filter" value="Mexican" /> Mexican</label>
+          <label class="filter-check"><input type="checkbox" class="cuisine-filter" value="American" /> American</label>
+        </div>
+
+        <div class="filter-group">
+          <h3>Difficulty</h3>
+          <label class="filter-check"><input type="radio" name="diff" class="diff-filter" value="" checked /> All</label>
+          <label class="filter-check"><input type="radio" name="diff" class="diff-filter" value="Easy" /> Easy</label>
+          <label class="filter-check"><input type="radio" name="diff" class="diff-filter" value="Medium" /> Medium</label>
+          <label class="filter-check"><input type="radio" name="diff" class="diff-filter" value="Hard" /> Hard</label>
+        </div>
+
+        <div class="filter-group">
+          <h3>Preparation Time</h3>
+          <label class="filter-check"><input type="radio" name="time" class="time-filter" value="" checked /> All</label>
+          <label class="filter-check"><input type="radio" name="time" class="time-filter" value="15" /> Under 15 min</label>
+          <label class="filter-check"><input type="radio" name="time" class="time-filter" value="30" /> Under 30 min</label>
+          <label class="filter-check"><input type="radio" name="time" class="time-filter" value="60" /> Under 60 min</label>
+        </div>
+
+        <button class="btn btn-outline full-width" id="clearFilters">Clear Filters</button>
+      </aside>
+
+      <!-- RECIPE GRID -->
+      <div class="recipes-content">
+        <div class="results-bar">
+          <span id="resultCount">Showing 8 recipes</span>
+          <select id="sortSelect" aria-label="Sort recipes">
+            <option value="default">Sort: Featured</option>
+            <option value="time-asc">Time: Low to High</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+
+        <div class="recipes-grid" id="recipeGrid">
+
+          <a href="recipe-detail.html?id=1" class="recipe-card" data-cuisine="Italian" data-diff="Easy" data-time="30" data-rating="4.9">
+            <div class="rc-thumb rc-thumb-1"><div class="rc-badge">Easy</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 30 min</span><span>🍽 4 servings</span></div>
+              <h3>Spaghetti Carbonara</h3>
+              <p>Classic Roman pasta with eggs, cheese and pancetta.</p>
+              <div class="rc-footer"><span class="cuisine-tag">Italian</span><span class="rating">★ 4.9</span></div>
+            </div>
+          </a>
+
+          <a href="recipe-detail.html?id=2" class="recipe-card" data-cuisine="Indian" data-diff="Medium" data-time="45" data-rating="4.8">
+            <div class="rc-thumb rc-thumb-2"><div class="rc-badge">Medium</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 45 min</span><span>🍽 6 servings</span></div>
+              <h3>Butter Chicken</h3>
+              <p>Tender chicken in rich buttery tomato-cream sauce.</p>
+              <div class="rc-footer"><span class="cuisine-tag">Indian</span><span class="rating">★ 4.8</span></div>
+            </div>
+          </a>
+
+          <a href="recipe-detail.html?id=3" class="recipe-card" data-cuisine="Mediterranean" data-diff="Easy" data-time="15" data-rating="4.7">
+            <div class="rc-thumb rc-thumb-3"><div class="rc-badge">Easy</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 15 min</span><span>🍽 2 servings</span></div>
+              <h3>Greek Salad</h3>
+              <p>Crisp vegetables, olives and feta in herby olive oil.</p>
+              <div class="rc-footer"><span class="cuisine-tag">Mediterranean</span><span class="rating">★ 4.7</span></div>
+            </div>
+          </a>
+
+          <a href="recipe-detail.html?id=4" class="recipe-card" data-cuisine="American" data-diff="Easy" data-time="20" data-rating="4.6">
+            <div class="rc-thumb rc-thumb-4"><div class="rc-badge">Easy</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 20 min</span><span>🍽 2 servings</span></div>
+              <h3>Avocado Toast</h3>
+              <p>Smashed avocado on sourdough with a poached egg.</p>
+              <div class="rc-footer"><span class="cuisine-tag">American</span><span class="rating">★ 4.6</span></div>
+            </div>
+          </a>
+
+          <a href="recipe-detail.html?id=5" class="recipe-card" data-cuisine="Asian" data-diff="Medium" data-time="40" data-rating="4.8">
+            <div class="rc-thumb rc-thumb-5"><div class="rc-badge">Medium</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 40 min</span><span>🍽 4 servings</span></div>
+              <h3>Pad Thai</h3>
+              <p>Stir-fried rice noodles with shrimp, peanuts and lime.</p>
+              <div class="rc-footer"><span class="cuisine-tag">Asian</span><span class="rating">★ 4.8</span></div>
+            </div>
+          </a>
+
+          <a href="recipe-detail.html?id=6" class="recipe-card" data-cuisine="Mexican" data-diff="Easy" data-time="25" data-rating="4.7">
+            <div class="rc-thumb rc-thumb-6"><div class="rc-badge">Easy</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 25 min</span><span>🍽 4 servings</span></div>
+              <h3>Chicken Tacos</h3>
+              <p>Seasoned chicken in warm tortillas with fresh salsa.</p>
+              <div class="rc-footer"><span class="cuisine-tag">Mexican</span><span class="rating">★ 4.7</span></div>
+            </div>
+          </a>
+
+          <a href="recipe-detail.html?id=7" class="recipe-card" data-cuisine="Italian" data-diff="Hard" data-time="90" data-rating="4.9">
+            <div class="rc-thumb rc-thumb-7"><div class="rc-badge">Hard</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 90 min</span><span>🍽 8 servings</span></div>
+              <h3>Beef Lasagne</h3>
+              <p>Layered pasta with rich bolognese and béchamel sauce.</p>
+              <div class="rc-footer"><span class="cuisine-tag">Italian</span><span class="rating">★ 4.9</span></div>
+            </div>
+          </a>
+
+          <a href="recipe-detail.html?id=8" class="recipe-card" data-cuisine="Asian" data-diff="Easy" data-time="15" data-rating="4.5">
+            <div class="rc-thumb rc-thumb-8"><div class="rc-badge">Easy</div></div>
+            <div class="rc-body">
+              <div class="rc-meta"><span>🕐 15 min</span><span>🍽 2 servings</span></div>
+              <h3>Miso Soup</h3>
+              <p>Warming Japanese soup with tofu, seaweed and spring onion.</p>
+              <div class="rc-footer"><span class="cuisine-tag">Asian</span><span class="rating">★ 4.5</span></div>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- NO RESULTS -->
+        <div class="no-results" id="noResults" style="display:none;">
+          <p>⚠️ No recipes match your filters. <button class="link-btn" id="clearFilters2">Clear all filters</button> to start over.</p>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="pagination" role="navigation" aria-label="Pagination">
+          <button class="page-btn active" aria-current="page" aria-label="Page 1">1</button>
+          <button class="page-btn" aria-label="Page 2">2</button>
+          <button class="page-btn" aria-label="Page 3">3</button>
+          <button class="page-btn" aria-label="Next page">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">🥘 Recipe<strong>Nest</strong></span>
+        <p>A community platform for home cooks to share and discover delicious meal ideas.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 RecipeNest. Developed by Group ICT203 – King's Own Institute. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Nest – Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🥘</span>
+        <span class="logo-text">Recipe<strong>Nest</strong></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome to Recipe Nest</p>
+      <h1 class="hero-title">Cook Something<br/><em>Unforgettable</em></h1>
+      <p class="hero-sub">Discover thousands of recipes crafted for home cooks, food lovers and culinary beginners. Simple ingredients, extraordinary meals.</p>
+      <form class="hero-search" action="recipes.html" method="get" role="search" aria-label="Recipe search">
+        <input type="search" name="q" placeholder="Search for a recipe, ingredient or cuisine…" aria-label="Search recipes" />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+    <div class="hero-image-col">
+      <div class="hero-card-stack">
+        <div class="hero-recipe-card delay-1">
+          <div class="hrc-img" style="background:#c8e6c9;">🍝</div>
+          <div class="hrc-info"><strong>Spaghetti Carbonara</strong><span>Italian · 30 min</span></div>
+        </div>
+        <div class="hero-recipe-card delay-2">
+          <div class="hrc-img" style="background:#fff3e0;">🍛</div>
+          <div class="hrc-info"><strong>Butter Chicken</strong><span>Indian · 45 min</span></div>
+        </div>
+        <div class="hero-recipe-card delay-3">
+          <div class="hrc-img" style="background:#e3f2fd;">🥗</div>
+          <div class="hrc-info"><strong>Greek Salad</strong><span>Mediterranean · 15 min</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section categories-section">
+    <div class="container">
+      <h2 class="section-title">Browse by Cuisine</h2>
+      <div class="categories-grid">
+        <a href="recipes.html?cuisine=Italian" class="cat-card" style="--cat-color:#e74c3c;">
+          <span class="cat-icon">🍕</span>
+          <span class="cat-name">Italian</span>
+        </a>
+        <a href="recipes.html?cuisine=Asian" class="cat-card" style="--cat-color:#e67e22;">
+          <span class="cat-icon">🍜</span>
+          <span class="cat-name">Asian</span>
+        </a>
+        <a href="recipes.html?cuisine=Mexican" class="cat-card" style="--cat-color:#27ae60;">
+          <span class="cat-icon">🌮</span>
+          <span class="cat-name">Mexican</span>
+        </a>
+        <a href="recipes.html?cuisine=Indian" class="cat-card" style="--cat-color:#f39c12;">
+          <span class="cat-icon">🍛</span>
+          <span class="cat-name">Indian</span>
+        </a>
+        <a href="recipes.html?cuisine=Mediterranean" class="cat-card" style="--cat-color:#2980b9;">
+          <span class="cat-icon">🥙</span>
+          <span class="cat-name">Mediterranean</span>
+        </a>
+        <a href="recipes.html?cuisine=American" class="cat-card" style="--cat-color:#8e44ad;">
+          <span class="cat-icon">🍔</span>
+          <span class="cat-name">American</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED RECIPES -->
+  <section class="section featured-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Featured Recipes</h2>
+        <a href="recipes.html" class="see-all-link">View All →</a>
+      </div>
+      <div class="recipes-grid">
+        <a href="recipe-detail.html?id=1" class="recipe-card">
+          <div class="rc-thumb rc-thumb-1">
+            <div class="rc-badge">Easy</div>
+          </div>
+          <div class="rc-body">
+            <div class="rc-meta"><span>🕐 30 min</span><span>🍽 4 servings</span></div>
+            <h3>Spaghetti Carbonara</h3>
+            <p>A classic Roman pasta dish made with eggs, cheese, pancetta and black pepper — rich, creamy and deeply satisfying.</p>
+            <div class="rc-footer">
+              <span class="cuisine-tag">Italian</span>
+              <span class="rating">★ 4.9</span>
+            </div>
+          </div>
+        </a>
+        <a href="recipe-detail.html?id=2" class="recipe-card">
+          <div class="rc-thumb rc-thumb-2">
+            <div class="rc-badge">Medium</div>
+          </div>
+          <div class="rc-body">
+            <div class="rc-meta"><span>🕐 45 min</span><span>🍽 6 servings</span></div>
+            <h3>Butter Chicken</h3>
+            <p>Tender chicken in a rich, buttery tomato-cream sauce with aromatic spices. Perfect served over basmati rice.</p>
+            <div class="rc-footer">
+              <span class="cuisine-tag">Indian</span>
+              <span class="rating">★ 4.8</span>
+            </div>
+          </div>
+        </a>
+        <a href="recipe-detail.html?id=3" class="recipe-card">
+          <div class="rc-thumb rc-thumb-3">
+            <div class="rc-badge">Easy</div>
+          </div>
+          <div class="rc-body">
+            <div class="rc-meta"><span>🕐 15 min</span><span>🍽 2 servings</span></div>
+            <h3>Greek Salad</h3>
+            <p>Crisp vegetables, olives and feta cheese dressed in herby olive oil — a timeless Mediterranean classic.</p>
+            <div class="rc-footer">
+              <span class="cuisine-tag">Mediterranean</span>
+              <span class="rating">★ 4.7</span>
+            </div>
+          </div>
+        </a>
+        <a href="recipe-detail.html?id=4" class="recipe-card">
+          <div class="rc-thumb rc-thumb-4">
+            <div class="rc-badge">Easy</div>
+          </div>
+          <div class="rc-body">
+            <div class="rc-meta"><span>🕐 20 min</span><span>🍽 2 servings</span></div>
+            <h3>Avocado Toast</h3>
+            <p>Smashed avocado on toasted sourdough with chilli flakes, lemon juice and a perfectly poached egg on top.</p>
+            <div class="rc-footer">
+              <span class="cuisine-tag">American</span>
+              <span class="rating">★ 4.6</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BANNER -->
+  <section class="stats-banner">
+    <div class="container stats-inner">
+      <div class="stat"><strong>500+</strong><span>Recipes</span></div>
+      <div class="stat"><strong>20+</strong><span>Cuisines</span></div>
+      <div class="stat"><strong>10k+</strong><span>Home Cooks</span></div>
+      <div class="stat"><strong>100%</strong><span>Free to Use</span></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">🥘 Recipe<strong>Nest</strong></span>
+        <p>A community platform for home cooks to share and discover delicious meal ideas.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Cuisines</h4>
+        <ul>
+          <li><a href="recipes.html?cuisine=Italian">Italian</a></li>
+          <li><a href="recipes.html?cuisine=Asian">Asian</a></li>
+          <li><a href="recipes.html?cuisine=Indian">Indian</a></li>
+          <li><a href="recipes.html?cuisine=Mexican">Mexican</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 RecipeNest. Developed by Group ICT203 – King's Own Institute. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

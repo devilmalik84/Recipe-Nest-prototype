@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recipe Nest – Contact</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🥘</span>
+        <span class="logo-text">Recipe<strong>Nest</strong></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> / <span>Contact</span>
+      </nav>
+      <h1>Get In Touch</h1>
+      <p>Questions, recipe submissions or feedback — we would love to hear from you.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="section">
+    <div class="container contact-layout">
+
+      <!-- FORM -->
+      <div class="contact-form-wrap">
+        <h2>Send a Message</h2>
+        <!-- Golden Rule: Error prevention with inline validation feedback -->
+        <div id="formSuccess" class="form-success" style="display:none;" role="alert">
+          <span class="success-icon">✅</span>
+          <div>
+            <strong>Message sent successfully!</strong>
+            <p>Thank you for reaching out. The RecipeNest team will respond within 48 hours.</p>
+          </div>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name <span class="required">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="e.g. John" required autocomplete="given-name"/>
+              <span class="field-error" id="firstNameErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="required">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="e.g. Smith" required autocomplete="family-name"/>
+              <span class="field-error" id="lastNameErr"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address <span class="required">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email"/>
+            <span class="field-error" id="emailErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject <span class="required">*</span></label>
+            <select id="subject" name="subject" required>
+              <option value="">— Select a topic —</option>
+              <option value="general">General Enquiry</option>
+              <option value="recipe">Recipe Submission</option>
+              <option value="feedback">Website Feedback</option>
+              <option value="bug">Report a Bug</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="field-error" id="subjectErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span class="required">*</span></label>
+            <textarea id="message" name="message" rows="6" placeholder="Write your message here…" required></textarea>
+            <div class="char-count"><span id="charCount">0</span> / 500 characters</div>
+            <span class="field-error" id="messageErr"></span>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="filter-check">
+              <input type="checkbox" id="newsletter" name="newsletter"/>
+              Subscribe to the RecipeNest monthly newsletter for new recipes and tips.
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large" id="submitBtn">Send Message</button>
+            <button type="reset" class="btn btn-outline" id="resetBtn">Clear Form</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- CONTACT INFO -->
+      <div class="contact-info">
+        <h2>Other Ways to Reach Us</h2>
+
+        <div class="info-card">
+          <span class="info-icon">📍</span>
+          <div>
+            <h4>Address</h4>
+            <p>King's Own Institute<br/>Level 2, 213 Clarence Street<br/>Sydney NSW 2000, Australia</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="info-icon">📧</span>
+          <div>
+            <h4>Email</h4>
+            <p>recipenest@koi.edu.au</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="info-icon">🕐</span>
+          <div>
+            <h4>Response Time</h4>
+            <p>We aim to reply within 48 business hours.</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <span class="info-icon">📚</span>
+          <div>
+            <h4>Subject</h4>
+            <p>ICT203 Human Computer Interaction<br/>Trimester 1, 2026</p>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h3>Frequently Asked Questions</h3>
+          <details class="faq-item">
+            <summary>Can I submit my own recipe?</summary>
+            <p>Yes! Use the contact form above, select "Recipe Submission" and include all recipe details in the message field.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is RecipeNest free to use?</summary>
+            <p>RecipeNest is completely free. There are no subscription fees, account requirements or paywalled content.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How are recipes verified?</summary>
+            <p>All submitted recipes are reviewed by the RecipeNest team for accuracy and completeness before publication.</p>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">🥘 Recipe<strong>Nest</strong></span>
+        <p>A community platform for home cooks to share and discover delicious meal ideas.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 RecipeNest. Developed by Group ICT203 – King's Own Institute. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

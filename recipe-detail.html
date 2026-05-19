@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recipe Nest – Spaghetti Carbonara</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🥘</span>
+        <span class="logo-text">Recipe<strong>Nest</strong></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- RECIPE HERO -->
+  <section class="recipe-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> / <a href="recipes.html">Recipes</a> / <span>Spaghetti Carbonara</span>
+      </nav>
+
+      <div class="recipe-hero-inner">
+        <div class="recipe-hero-text">
+          <div class="recipe-tags">
+            <span class="cuisine-tag">Italian</span>
+            <span class="diff-tag easy">Easy</span>
+          </div>
+          <h1>Spaghetti Carbonara</h1>
+          <p class="recipe-desc">A beloved Roman pasta dish — silky, creamy and deeply savoury without a drop of actual cream. The sauce is made entirely from eggs, Pecorino Romano, and the pasta's starchy cooking water.</p>
+
+          <div class="recipe-stats">
+            <div class="rstat"><span class="rstat-label">Prep Time</span><span class="rstat-val">10 min</span></div>
+            <div class="rstat"><span class="rstat-label">Cook Time</span><span class="rstat-val">20 min</span></div>
+            <div class="rstat"><span class="rstat-label">Servings</span><span class="rstat-val">4</span></div>
+            <div class="rstat"><span class="rstat-label">Rating</span><span class="rstat-val">★ 4.9</span></div>
+          </div>
+
+          <!-- SAVE / PRINT - Golden Rule: reversible actions, feedback -->
+          <div class="recipe-actions">
+            <button class="btn btn-primary" id="saveBtn" onclick="toggleSave(this)" aria-pressed="false">
+              <span class="save-icon">🤍</span> Save Recipe
+            </button>
+            <button class="btn btn-outline" onclick="window.print()" aria-label="Print this recipe">
+              🖨 Print
+            </button>
+            <button class="btn btn-outline" onclick="shareRecipe()" aria-label="Share this recipe">
+              🔗 Share
+            </button>
+          </div>
+          <!-- FEEDBACK TOAST - Golden Rule: informative feedback -->
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="recipe-hero-img rc-thumb-1 recipe-hero-photo">
+          <div class="recipe-emoji-large">🍝</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPE BODY -->
+  <section class="section">
+    <div class="container recipe-body-layout">
+
+      <!-- INGREDIENTS -->
+      <div class="ingredients-col">
+        <div class="ingredients-card">
+          <h2>Ingredients</h2>
+          <p class="serves-note">For <strong>4</strong> servings</p>
+          <ul class="ingredient-list">
+            <li><span class="amount">400 g</span> spaghetti</li>
+            <li><span class="amount">200 g</span> guanciale or pancetta, cubed</li>
+            <li><span class="amount">4</span> large eggs</li>
+            <li><span class="amount">100 g</span> Pecorino Romano, finely grated</li>
+            <li><span class="amount">50 g</span> Parmesan, finely grated</li>
+            <li><span class="amount">2 tsp</span> freshly cracked black pepper</li>
+            <li><span class="amount">1 tsp</span> fine sea salt (for pasta water)</li>
+          </ul>
+
+          <div class="nutrition-summary">
+            <h3>Nutrition per serving</h3>
+            <div class="nutrition-grid">
+              <div class="nutri-item"><strong>620</strong><span>kcal</span></div>
+              <div class="nutri-item"><strong>32g</strong><span>Protein</span></div>
+              <div class="nutri-item"><strong>68g</strong><span>Carbs</span></div>
+              <div class="nutri-item"><strong>22g</strong><span>Fat</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSTRUCTIONS -->
+      <div class="instructions-col">
+        <h2>Instructions</h2>
+        <div class="progress-bar-wrap">
+          <div class="progress-label">Step <span id="currentStep">0</span> of 6</div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        </div>
+
+        <ol class="step-list" id="stepList">
+          <li class="step-item" data-step="1">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Boil the pasta</h4>
+              <p>Bring a large pot of salted water to a rolling boil. Cook spaghetti until just al dente (1 minute less than the packet says). Reserve <strong>1 cup</strong> of the starchy cooking water before draining.</p>
+            </div>
+          </li>
+          <li class="step-item" data-step="2">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Fry the guanciale</h4>
+              <p>In a large frying pan over medium heat, cook the guanciale until golden and crispy — about 5–7 minutes. Remove pan from heat and let it cool slightly.</p>
+            </div>
+          </li>
+          <li class="step-item" data-step="3">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Mix the egg sauce</h4>
+              <p>In a bowl, whisk together eggs, Pecorino Romano, Parmesan and plenty of black pepper until smooth and well combined. The mixture should be creamy.</p>
+            </div>
+          </li>
+          <li class="step-item" data-step="4">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Combine pasta and guanciale</h4>
+              <p>Add the drained pasta to the pan with the guanciale. Toss well off the heat to coat every strand in the rendered fat. This step adds crucial flavour.</p>
+            </div>
+          </li>
+          <li class="step-item" data-step="5">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>Add the egg mixture</h4>
+              <p>Working quickly off the heat, pour the egg mixture over the pasta, tossing continuously. Add reserved pasta water tablespoon by tablespoon until the sauce is silky and just coats the pasta.</p>
+              <div class="tip-box">💡 <strong>Tip:</strong> Never add the egg mixture while the pan is on the heat or the eggs will scramble.</div>
+            </div>
+          </li>
+          <li class="step-item" data-step="6">
+            <div class="step-num">6</div>
+            <div class="step-content">
+              <h4>Serve immediately</h4>
+              <p>Divide among warm bowls. Top with extra Pecorino, a crack of black pepper and serve at once. Carbonara waits for no one!</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- STEP NAVIGATION - Golden Rule: dialogues with closure -->
+        <div class="step-nav">
+          <button class="btn btn-outline" id="prevStep" onclick="changeStep(-1)" disabled aria-label="Previous step">← Previous</button>
+          <button class="btn btn-primary" id="nextStep" onclick="changeStep(1)" aria-label="Next step">Next Step →</button>
+          <button class="btn btn-success" id="doneBtn" style="display:none;" aria-label="Mark recipe as complete">✓ Recipe Complete!</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED RECIPES -->
+  <section class="section" style="background:var(--bg-soft);">
+    <div class="container">
+      <h2 class="section-title">You Might Also Like</h2>
+      <div class="recipes-grid">
+        <a href="recipe-detail.html?id=7" class="recipe-card">
+          <div class="rc-thumb rc-thumb-7"><div class="rc-badge">Hard</div></div>
+          <div class="rc-body">
+            <div class="rc-meta"><span>🕐 90 min</span><span>🍽 8 servings</span></div>
+            <h3>Beef Lasagne</h3>
+            <p>Layered pasta with rich bolognese and béchamel sauce.</p>
+            <div class="rc-footer"><span class="cuisine-tag">Italian</span><span class="rating">★ 4.9</span></div>
+          </div>
+        </a>
+        <a href="recipe-detail.html?id=3" class="recipe-card">
+          <div class="rc-thumb rc-thumb-3"><div class="rc-badge">Easy</div></div>
+          <div class="rc-body">
+            <div class="rc-meta"><span>🕐 15 min</span><span>🍽 2 servings</span></div>
+            <h3>Greek Salad</h3>
+            <p>Crisp vegetables, olives and feta in herby olive oil.</p>
+            <div class="rc-footer"><span class="cuisine-tag">Mediterranean</span><span class="rating">★ 4.7</span></div>
+          </div>
+        </a>
+        <a href="recipe-detail.html?id=5" class="recipe-card">
+          <div class="rc-thumb rc-thumb-5"><div class="rc-badge">Medium</div></div>
+          <div class="rc-body">
+            <div class="rc-meta"><span>🕐 40 min</span><span>🍽 4 servings</span></div>
+            <h3>Pad Thai</h3>
+            <p>Stir-fried rice noodles with shrimp, peanuts and lime.</p>
+            <div class="rc-footer"><span class="cuisine-tag">Asian</span><span class="rating">★ 4.8</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-text">🥘 Recipe<strong>Nest</strong></span>
+        <p>A community platform for home cooks to share and discover delicious meal ideas.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 RecipeNest. Developed by Group ICT203 – King's Own Institute. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
